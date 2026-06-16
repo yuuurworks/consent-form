@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施術同意書</title>
+
+<style>
+body{
+    font-family:"Yu Gothic","Hiragino Sans",sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+}
+
+.section{
+    margin-top:25px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+input[type=text],
+input[type=date],
+input[type=tel]{
+    width:100%;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+.policy,
+.consent-box{
+    border:1px solid #ddd;
+    padding:20px;
+    border-radius:8px;
+    background:#fafafa;
+    margin-top:20px;
+}
+
+.hidden{
+    display:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#0078d7;
+    color:#fff;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>施術同意書</h1>
+
+<div class="policy">
+<h2><strong>個人情報の取り扱いにつきまして</strong></h2>
+
+<p>
+当サロンは、お客様からお預かりしている個人情報の取り扱いの重要性を認識し、
+お客様が安心してご利用できるサロンの運営・管理を行います。
+</p>
+
+<p>
+個人情報はご予約・施術記録・お問い合わせ対応等、
+当サロンのサービス提供のために利用します。
+</p>
+
+<label>
+<input type="checkbox" id="privacyConsent" required>
+個人情報の取り扱いについて同意します
+</label>
+</div>
+
+<form id="consentForm">
+
+<div class="section">
+
+<div class="form-group">
+<label>お名前</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="form-group">
+<label>フリガナ</label>
+<input type="text" id="kana" required>
+</div>
+
+<div class="form-group">
+<label>生年月日</label>
+<input type="date" id="birthdate" required>
+</div>
+
+<div class="form-group">
+<label>電話番号</label>
+<input type="tel" id="phone" required>
+</div>
+
+</div>
+
+<div class="section">
+<h2>施術内容（複数選択可）</h2>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="まつ毛エクステ"
+onchange="toggleConsents()">
+まつ毛エクステ
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="ラッシュリフト／まつ毛パーマ"
+onchange="toggleConsents()">
+ラッシュリフト／まつ毛パーマ
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="LEDエクステ"
+onchange="toggleConsents()">
+LEDエクステ
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="パリエク"
+onchange="toggleConsents()">
+パリエク
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="ブロウリフト"
+onchange="toggleConsents()">
+ブロウリフト
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="まつ毛エクステ未成年同意書"
+onchange="toggleConsents()">
+まつ毛エクステ未成年同意書
+</label>
+
+<label>
+<input type="checkbox"
+name="treatment"
+value="ラッシュリフト／まつ毛パーマ未成年同意書"
+onchange="toggleConsents()">
+ラッシュリフト／まつ毛パーマ未成年同意書
+</label>
+
+<div id="guardianSection" class="consent-box hidden">
+
+<h2>保護者情報</h2>
+
+<div class="form-group">
+<label>保護者氏名</label>
+<input type="text" id="guardianName">
+</div>
+
+<div class="form-group">
+<label>続柄</label>
+<input type="text" id="relationship">
+</div>
+
+<div class="form-group">
+<label>保護者電話番号</label>
+<input type="tel" id="guardianPhone">
+</div>
+
+<label>
+<input type="checkbox" id="guardianAgree">
+保護者として施術に同意します
+</label>
+
+</div>
+
+<div id="extensionConsent" class="consent-box hidden">
+
+<h2><strong>まつ毛エクステンション施術に関する同意書</strong></h2>
+
+<p>
+まつ毛エクステンションの施術にあたり、以下の項目を遵守することに同意します。<br>
+下記の項目に該当される方、同意いただけない方はまつ毛エクステンションの施術を受けることが出来ない場合がございます。
+</p>
+
+<p>
+<strong>1、コンタクトレンズについて</strong><br>
+コンタクトレンズを装着される方は、エクステンションを装着することにより、
+コンタクトレンズの装着が困難になることがあります。<br>
+装着本数は少なめ、長さは短めである方がコンタクトレンズ装着の妨げになりにくいことをご承知ください。
+</p>
+
+<p>
+<strong>2、グルーについて</strong><br>
+使用するグルー（接着剤）は安全基準を満たすグルーを使用しております。<br>
+グルーが目に入ることはございませんが、
+目元の弱い方はグルーが揮発する際、目にしみることがあります。
+</p>
+
+<p>
+<strong>3、施術中の注意事項</strong><br>
+施術中は絶対に目を開けないでください。<br>
+担当者が合図するまで目を閉じたままにしてください。<br>
+目元でツイザー（ピンセット）を使用しますので、
+くれぐれも動かないようにしてください。
+</p>
+
+<p>
+<strong>4、持続力について</strong><br>
+個人差が激しいため、明確な持続力をご説明することはできかねます。<br>
+まつ毛の健康状態や太さ、長さ、質だけではなく、
+ライフスタイルによって持続力に大きな差があることを予めご了承ください。
+</p>
+
+<p>
+<strong>5、アレルギー反応について</strong><br>
+アレルギー反応、炎症などがあった場合には、
+無料で取り外し等の対応をとらせていただきますが、
+返金は致しかねます。<br>
+また、アレルギー反応などの症状が出た場合、
+当サロンでは一切の責任を負いかねますので予めご了承ください。
+</p>
+
+<p>
+<strong>6、施術をお断りする場合</strong><br>
+以下に該当するお客様は施術をお断りさせていただく場合があります。
+</p>
+
+<ul>
+<li>過去にまつ毛エクステで腫れ・痒み・赤み等が出たことがある方</li>
+<li>化粧品等でアレルギー反応が出た経験がある方</li>
+<li>目をこする癖がある方</li>
+</ul>
+
+<p>
+<strong>7、レーシック・美容整形・妊娠中について</strong><br>
+レーシック手術、美容整形手術、妊娠されている方は、
+あらかじめ主治医にご相談の上、
+エクステンション施術をお受けください。
+</p>
+
+<p>
+当サロンをご利用されるすべてのお客様に
+より良いサービスをご提供させていただくため、
+ご理解とご協力のほど何卒よろしくお願い申し上げます。
+</p>
+
+<label>
+<input type="checkbox" id="extensionAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="lashConsent" class="consent-box hidden">
+
+<h2><strong>ラッシュリフト／まつ毛パーマ施術に関する同意書</strong></h2>
+
+<p>
+ラッシュリフト／まつ毛パーマの施術にあたり、以下の項目を遵守することに同意します。<br>
+下記の項目に該当される方、同意いただけない方はラッシュリフト／まつ毛パーマの施術を受けることが出来ない場合がございます。
+</p>
+
+<p>
+当サロンでは、施術に対する十分な説明と情報を行い、ご理解と同意を得た上で、
+カウンセリング・施術を行っております。
+</p>
+
+<p>
+<strong>ラッシュリフトとは</strong><br>
+化粧品成分で作られたセッティング剤で、安全で低刺激です。<br>
+まつげへのダメージが少なく、毛先まで美しいカールに仕上げることができます。<br>
+お客様の仕上がりのご要望を伺い、骨格・目の形・瞼の形・まつげの長さを拝見し、
+ご希望のお仕上がりになるよう施術を行います。
+</p>
+
+<p>
+<strong>持続性について</strong><br>
+まつげには目を外的から守る役割があります。<br>
+一般的に1日5本前後抜け、2〜3か月で生え変わるため、
+持続期間は4〜6週間程度ですが個人差があります。
+</p>
+
+<p>
+<strong>施術前の注意事項</strong>
+</p>
+
+<ul>
+<li>現在目元の皮膚や眼球、その他目に関する疾患、かぶれ、かゆみ等がある方</li>
+<li>まつげが極端に短い、薄い、抜けている、切れている方</li>
+<li>1ヶ月以内にまつげパーマ施術をされた方</li>
+<li>3ヶ月以内に美容整形・レーシック手術をされた方</li>
+<li>3ヶ月以内にアートメイクをされた方</li>
+<li>目元の皮膚が弱い方</li>
+<li>テープや絆創膏でかぶれる方</li>
+<li>妊娠初期の方</li>
+<li>体調不良の方</li>
+</ul>
+
+<p>
+※コンタクトレンズをご使用の方は外していただくことを推奨しております。<br>
+装着したまま施術を受ける場合は自己責任となります。
+</p>
+
+<p>
+<strong>施術中の注意事項</strong><br>
+施術には医療用ピンセットを使用しますので、
+施術中は絶対に目を開けないでください。<br>
+体調不良や違和感があった場合はすぐにお申し出ください。
+</p>
+
+<p>
+<strong>施術後の注意事項</strong><br>
+施術後24時間は目元を濡らさないようお願いいたします。<br>
+施術後のクレンジングは拭き取りタイプがおすすめです。<br>
+ビューラーの使用は抜け毛や切れ毛の原因となります。
+</p>
+
+<p>
+当サロンをご利用されるすべてのお客様により良いサービスをご提供させていただくため、
+ご理解とご協力のほど何卒よろしくお願い申し上げます。
+</p>
+
+<label>
+<input type="checkbox" id="lashAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="ledConsent" class="consent-box hidden">
+
+<h2><strong>LEDエクステ同意書</strong></h2>
+
+<p>
+当サロンでは、LEDエクステの施術にあたり安全管理に十分配慮しておりますが、
+体質・体調・アレルギー等により、まれに思わぬトラブルが生じる可能性があります。
+施術内容・注意事項をご確認の上、ご同意いただける場合は本書面へ署名をお願いいたします。
+</p>
+
+<h3>お客様について</h3>
+
+<label>
+紫外線アレルギーがある
+<select id="uvAllergy">
+<option value="NO">NO</option>
+<option value="YES">YES</option>
+</select>
+</label>
+
+<label>
+通常のエクステグルーでアレルギーが出たことがある
+<select id="glueAllergy">
+<option value="NO">NO</option>
+<option value="YES">YES</option>
+</select>
+</label>
+
+<label>
+目をこすったり触る癖がある
+<select id="rubEye">
+<option value="NO">NO</option>
+<option value="YES">YES</option>
+</select>
+</label>
+
+<label>
+MRI・CT・レントゲン検査予定
+<select id="mriCheck">
+<option value="NO">NO</option>
+<option value="YES">YES</option>
+</select>
+</label>
+
+<label>
+妊娠中または可能性がある
+<select id="pregnancy">
+<option value="NO">NO</option>
+<option value="YES">YES</option>
+</select>
+</label>
+
+<p>
+LEDエクステの施術内容・方法・起こりうるトラブルについて説明を受け理解しました。
+</p>
+
+<label>
+<input type="checkbox" id="ledAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="pariexConsent" class="consent-box hidden">
+
+<h2><strong>パリエク施術に関する同意書</strong></h2>
+
+<p>
+パリエクの施術にあたり、以下の項目を遵守することに同意します。<br>
+下記の項目に該当される方、同意いただけない方は施術を受けることが出来ない場合がございます。
+</p>
+
+<p>
+<strong>1、コンタクトレンズについて</strong><br>
+コンタクトレンズを装着される方は、エクステンションを装着することにより、
+コンタクトレンズの装着が困難になることがあります。
+</p>
+
+<p>
+<strong>2、グルーについて</strong><br>
+使用するグルー（接着剤）は安全基準を満たすグルーを使用しております。<br>
+目元の弱い方は刺激を感じる場合があります。
+</p>
+
+<p>
+<strong>3、施術中の注意事項</strong><br>
+施術中は絶対に目を開けないでください。<br>
+目元でツイザーを使用するため、動かないようお願いいたします。
+</p>
+
+<p>
+<strong>4、持続力について</strong><br>
+まつ毛の健康状態やライフスタイルにより持続期間には個人差があります。
+</p>
+
+<p>
+<strong>5、アレルギー反応について</strong><br>
+アレルギー反応や炎症があった場合は無料で取り外し対応を行いますが、
+返金は致しかねます。
+</p>
+
+<p>
+<strong>6、施術をお断りする場合</strong>
+</p>
+
+<ul>
+<li>過去にエクステでアレルギー症状が出た方</li>
+<li>化粧品等で過敏反応が出た経験がある方</li>
+<li>目をこする癖がある方</li>
+</ul>
+
+<p>
+<strong>7、レーシック・美容整形・妊娠中について</strong><br>
+主治医にご相談の上で施術をお受けください。
+</p>
+
+<p>
+<strong>8、パリエク特有の注意事項</strong><br>
+パリエクのエクステは通常のエクステ施術より取れやすく、
+まつ毛の健康状態やライフスタイルによって持続力に差があります。<br><br>
+
+保証期間は、
+両目とも半分以上外れた場合のみ、
+施術後3日以内のご連絡、
+7日以内のご来店に限り対応いたします。
+</p>
+
+<p>
+当サロンをご利用されるすべてのお客様に
+より良いサービスをご提供させていただくため、
+ご理解とご協力のほど何卒よろしくお願い申し上げます。
+</p>
+
+<label>
+<input type="checkbox" id="pariexAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="browliftConsent" class="consent-box hidden">
+
+<h2><strong>ブロウリフト施術に関する同意書</strong></h2>
+
+<p>
+ブロウリフトの施術にあたり、以下の項目を遵守することに同意します。
+下記の項目に該当される方、同意いただけない方は施術を受けることが出来ない場合がございます。
+</p>
+
+<p>
+<strong>ブロウリフトとは</strong><br>
+化粧品成分で作られたセッティング剤で、安全で低刺激です。
+眉毛や肌へのダメージが少なく、眉毛を立ち上げ、毛流れを作り、
+クセづけする技術です。
+</p>
+
+<p>
+<strong>施術前の注意事項</strong>
+</p>
+
+<ul>
+<li>目元の皮膚が弱い、または敏感な方</li>
+<li>テープや絆創膏の粘着物質でかぶれる方</li>
+<li>以前にパーマ液・化粧品でかぶれた事のある方</li>
+<li>現在、目のまわりにかぶれ・腫れ・かゆみ・ものもらい・結膜炎等がある方</li>
+<li>花粉症やアレルギー症状が出ている方</li>
+<li>1か月以内にブロウリフト施術を受けた方</li>
+<li>3か月以内に美容整形やレーシック手術をされた方</li>
+<li>3か月以内にアートメイクをされた方</li>
+<li>妊娠初期の方</li>
+<li>体調不良の方</li>
+</ul>
+
+<p>
+※眉毛が極端に薄い、抜けている、切れている等、
+ダメージが強い場合は施術をお断りする場合があります。
+</p>
+
+<p>
+<strong>施術中の注意事項</strong><br>
+危険防止のため施術中は絶対に目を開けないでください。<br>
+体調不良や違和感を感じた際はすぐにお申し出ください。
+</p>
+
+<p>
+<strong>施術後の注意事項</strong><br>
+ご自身でアフターケアを正しく行うことで
+美しい状態を維持することができます。<br>
+眉毛はスクリューブラシで整えてください。
+</p>
+
+<p>
+<strong>その他</strong><br>
+眉毛には毛周期があり約2〜3か月で生え変わります。<br>
+個人差はありますが3週間〜1か月程度での再施術をおすすめします。
+</p>
+
+<p>
+当サロンをご利用されるすべてのお客様により良いサービスをご提供させていただくため、
+ご理解とご協力のほど何卒よろしくお願い申し上げます。
+</p>
+
+<label>
+<input type="checkbox" id="browliftAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="minorExtensionConsent" class="consent-box hidden">
+
+<h2><strong>まつ毛エクステ未成年同意書</strong></h2>
+
+<p>
+当サロンではインフォームドコンセント（施術に対する十分な説明と同意）という考え方に基づいて十分な情報の提供を行い、
+ご理解と同意を得たうえでカウンセリング、施術を行っております。
+18歳未満のお客様には、保護者の方の同意書をいただいております。
+下記内容を確認のうえ承諾されご署名をお願いいたします。
+</p>
+
+<h3>【まつげエクステンションとは】</h3>
+
+<p>
+自まつげ1本につきエクステンション1本、または数本を専用グルーによって付けていく技術です。
+付ける際、まぶたの皮膚には一切触れずに付けますので、痛み等はありません。
+使用する専用グルーは低刺激性のものを使用します。
+施術中は目を閉じていただき、下まつげを保護するため医療テープを貼ります。
+</p>
+
+<p>
+まぶたを持ち上げる場合は上まぶたにも医療用テープを貼ります。
+施術所要時間は本数によって異なります。
+途中で仕上がりを鏡で確認することも可能ですが、目を開ける際にはスタッフの指示に従ってください。
+最後に乾かすため冷風を当て、コーティングをして終了となります。
+</p>
+
+<h3>【まつげエクステンションの注意事項】</h3>
+
+<ol>
+<li>
+目元にアレルギーのある方や、以前エクステンションでトラブルのあった方は施術を受けることができませんが、
+パッチテストを受け、使用するグルー等が肌に合うかの確認をすることができます。
+</li>
+
+<li>
+目元の皮膚が敏感な方は、施術によりトラブルが起こる可能性があります。
+事前にパッチテストを受け、2〜3日様子を見て異常がなければ施術可能です。
+</li>
+
+<li>
+使用するグルー等は低刺激性のものを使用していますが、
+それでもアレルギーを起こしてしまう場合があります。
+また、アナフィラキシーショックといって、
+呼吸困難や吐き気、目眩が起きることもありますので予めご了承ください。
+</li>
+
+<li>
+現在、目元の皮膚や眼球、その他目に関する疾患、かぶれ、腫れ、かゆみ等がある方は施術をお断りしています。
+必ず担当スタッフまで申し出てください。
+</li>
+</ol>
+
+<h3>【施術後の注意事項】</h3>
+
+<ul>
+<li>目に違和感、かゆみ、痛み等がございましたら直ちにご来店ください。</li>
+<li>施術後2〜3日は洗顔後やさしく水分を拭き取り、ドライヤーの冷風などで乾かしてください。</li>
+<li>オイルクレンジングはエクステンションの持ちが悪くなりますのでお控えください。</li>
+<li>施術後4〜5時間は触れたり洗ったりしないでください。</li>
+<li>こすったり引っ張ったりすると自まつげに負担がかかります。</li>
+<li>毛先の向きが乱れた場合はスクリューブラシで整えてください。</li>
+<li>まつげの毛周期には個人差がありますが、概ね6〜8週間程度です。</li>
+</ul>
+
+<p>
+私は上記をよく読み、施術に関しての十分な情報と理解を得ました。
+また、施術に関する肌状態とトラブルの危険性について十分に説明を受け、
+私自身の責任で施術を希望します。
+なお、これらに伴うトラブルに関して一切の異議を申立てないことに同意いたします。
+</p>
+
+<label>
+<input type="checkbox" id="minorExtensionAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<div id="minorLashConsent" class="consent-box hidden">
+
+<h2><strong>ラッシュリフト／まつ毛パーマ未成年同意書</strong></h2>
+
+<p>
+当サロンではインフォームドコンセント（施術に対する十分な説明と同意）という考え方に基づいて十分な情報の提供を行い、ご理解と同意を得たうえでカウンセリング、施術を行っております。
+</p>
+
+<h3>【まつ毛カールとは】</h3>
+
+<p>
+専用のカールを固定する液を使い、まつ毛の形をビューラー等を使用しなくても自然な形で上向きにカールする技術をいいます。
+</p>
+
+<h3>【まつ毛カールの注意事項】</h3>
+
+<ol>
+<li>施術直前にマスカラを落とすことにより摩擦が起き、まつ毛を傷める原因となります。</li>
+
+<li>施術中は目を開けないでください。お薬の刺激臭が目にしみることがあります。</li>
+
+<li>目をギュッとつぶらないでください。お薬が目に入ることがあります。</li>
+
+<li>コンタクトレンズを装着されている方は、外してからの施術をおすすめいたします。</li>
+
+<li>
+下記に該当する方は施術を行うことができません。
+
+<ul>
+<li>目元の皮膚が弱い、または敏感な方</li>
+<li>テープや絆創膏の粘着物質でかぶれる方</li>
+<li>以前にカール・化粧品でかぶれた事のある方</li>
+<li>現在、目のまわりにかぶれ、腫れ、かゆみ、ものもらい、結膜炎等の疾患がある方</li>
+<li>花粉症や何らかのアレルギー症状が出ている方</li>
+<li>1か月以内にまつ毛カール施術をされている方</li>
+<li>3か月以内に目元の美容整形やレーシック手術をされた方</li>
+<li>3か月以内にアートメイクをされた方</li>
+<li>妊娠初期の方</li>
+<li>体調不良の方</li>
+<li>ビューラー、マスカラ、ウォータープルーフマスカラをされて来店された方</li>
+<li>まつ毛が極端に薄い、抜けている、切れている等、施術が困難と判断された方</li>
+</ul>
+
+</li>
+</ol>
+
+<h3>【施術後の注意事項】</h3>
+
+<ul>
+<li>施術後24時間は目元を濡らすような洗顔は避けてください。</li>
+<li>施術後のクレンジングは拭き取りタイプがおすすめです。</li>
+<li>施術当日は毛流れが乱れないよう優しく洗顔してください。</li>
+<li>ビューラーの使用は抜け毛や切れ毛の原因となります。</li>
+</ul>
+
+<h3>【その他】</h3>
+
+<ul>
+<li>まつ毛には毛周期があり約2〜3か月で生え変わります。</li>
+<li>個人差はありますが3週間〜1か月半周期での施術をおすすめします。</li>
+<li>毎日のトリートメントや美容液でのケアをおすすめします。</li>
+</ul>
+
+<p>
+私は上記をよく読み、施術に関しての十分な情報と理解を得ました。
+また、施術に関する肌状態とトラブルの危険性について、十分に説明を受け、私自身の責任で施術を希望します。
+なお、これらに伴うトラブルに関して一切の異議を申立てないことに同意いたします。
+</p>
+
+<label>
+<input type="checkbox" id="minorLashAgree">
+上記内容に同意します
+</label>
+
+</div>
+
+<br>
+
+<button type="submit">送信</button>
+
+</form>
+
+</div>
+
+<script>
+
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwlN7kHhlGjS2AGjAJ_H3H5jVin9R7rxHcQxci6gndjBhI2yqKmfD3OTIrNyUIxlUjI/exec";
+
+function toggleConsents(){
+
+const selected =
+Array.from(document.querySelectorAll('input[name="treatment"]:checked'))
+.map(el=>el.value);
+
+document.getElementById("extensionConsent").classList.toggle(
+"hidden",
+!selected.includes("まつ毛エクステ")
+);
+
+document.getElementById("lashConsent").classList.toggle(
+"hidden",
+!selected.includes("ラッシュリフト／まつ毛パーマ")
+);
+
+document.getElementById("ledConsent").classList.toggle(
+"hidden",
+!selected.includes("LEDエクステ")
+);
+
+document.getElementById("pariexConsent").classList.toggle(
+"hidden",
+!selected.includes("パリエク")
+);
+
+document.getElementById("browliftConsent").classList.toggle(
+"hidden",
+!selected.includes("ブロウリフト")
+);
+
+document.getElementById("minorExtensionConsent").classList.toggle(
+"hidden",
+!selected.includes("まつ毛エクステ未成年同意書")
+);
+
+document.getElementById("minorLashConsent").classList.toggle(
+"hidden",
+!selected.includes("ラッシュリフト／まつ毛パーマ未成年同意書")
+);
+
+document.getElementById("guardianSection").classList.toggle(
+"hidden",
+!(
+selected.includes("まつ毛エクステ未成年同意書")
+||
+selected.includes("ラッシュリフト／まつ毛パーマ未成年同意書")
+)
+);
+
+}
+
+document.getElementById("consentForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const treatments =
+Array.from(document.querySelectorAll('input[name="treatment"]:checked'))
+.map(el=>el.value);
+
+if(treatments.length===0){
+alert("施術内容を選択してください");
+return;
+}
+
+if(
+treatments.includes("まつ毛エクステ")
+&& !document.getElementById("extensionAgree").checked
+){
+alert("まつ毛エクステ同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("ラッシュリフト／まつ毛パーマ")
+&& !document.getElementById("lashAgree").checked
+){
+alert("ラッシュリフト同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("LEDエクステ")
+&& !document.getElementById("ledAgree").checked
+){
+alert("LEDエクステ同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("パリエク")
+&& !document.getElementById("pariexAgree").checked
+){
+alert("パリエク同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("ブロウリフト")
+&& !document.getElementById("browliftAgree").checked
+){
+alert("ブロウリフト同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("まつ毛エクステ未成年同意書")
+&& !document.getElementById("minorExtensionAgree").checked
+){
+alert("まつ毛エクステ未成年同意書をご確認ください");
+return;
+}
+
+if(
+treatments.includes("ラッシュリフト／まつ毛パーマ未成年同意書")
+&& !document.getElementById("minorLashAgree").checked
+){
+alert("ラッシュリフト／まつ毛パーマ未成年同意書をご確認ください");
+return;
+}
+
+const data = {
+
+name:document.getElementById("name").value,
+kana:document.getElementById("kana").value,
+birthdate:document.getElementById("birthdate").value,
+phone:document.getElementById("phone").value,
+
+treatment:treatments.join(" / "),
+
+guardianName:
+document.getElementById("guardianName")
+? document.getElementById("guardianName").value
+: "",
+
+guardianRelation:
+document.getElementById("relationship")
+? document.getElementById("relationship").value
+: "",
+
+guardianPhone:
+document.getElementById("guardianPhone")
+? document.getElementById("guardianPhone").value
+: "",
+
+uvAllergy:
+treatments.includes("LEDエクステ")
+? document.getElementById("uvAllergy").value
+: "",
+
+glueAllergy:
+treatments.includes("LEDエクステ")
+? document.getElementById("glueAllergy").value
+: "",
+
+rubEye:
+treatments.includes("LEDエクステ")
+? document.getElementById("rubEye").value
+: "",
+
+mriCheck:
+treatments.includes("LEDエクステ")
+? document.getElementById("mriCheck").value
+: "",
+
+pregnancy:
+treatments.includes("LEDエクステ")
+? document.getElementById("pregnancy").value
+: "",
+
+consent:"同意"
+
+};
+
+try{
+
+const response = await fetch(GAS_URL,{
+  method:"POST",
+  body:JSON.stringify(data)
+});
+
+const result = await response.text();
+
+alert("送信完了しました");
+this.reset();
+
+}catch(error){
+
+console.error(error);
+alert(error);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
